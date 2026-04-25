@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission: Skomer Island</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="game-container">
+        
+        <!-- ЭКРАН 1: СТАРТ -->
+        <section id="screen-start" class="screen active">
+            <div class="hero-image">
+                <img src="assets/puffin.jpg" alt="Puffin on Skomer Island" onerror="this.src='https://images.unsplash.com/photo-1598209279122-8541213a0383?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+            </div>
+            <h1>Mission: Skomer Island</h1>
+            <p class="subtitle">Become a Volunteer Conservationist</p>
+            <p class="intro-text">
+                Picture this: You're on a small, remote island in the UK. 
+                Your job? Counting puffins. Are you ready for the challenge?
+            </p>
+            <button class="btn-primary" onclick="nextScreen('screen-listening')">Start Mission</button>
+        </section>
+
+        <!-- ЭКРАН 2: АУДИРОВАНИЕ -->
+        <section id="screen-listening" class="screen hidden">
+            <h2>Step 1: The Briefing</h2>
+            
+            <div class="reference-block">
+                <button class="btn-toggle" onclick="toggleArticle(this)">📖 Show/Hide Article</button>
+                <div class="article-content hidden">
+                    <p><strong>Island Looking for Volunteers to Count Puffins</strong></p>
+                    <p>Picture this: You're on a small, remote island in the UK. You share the island with a few other people, and over 43,000 puffins.</p>
+                    <p>Your job? Counting those puffins.</p>
+                    <p>The Wildlife Trust of South and West Wales (WTSWW) is looking for volunteers to work on Skomer Island, an island off the coast of Wales that's just under 3 square kilometers in size.</p>
+                    <p>The island is home to many different types of birds, while seals and dolphins are found in its waters.</p>
+                    <p>But around the world, puffin populations are at risk. Puffins are on the International Union for Conservation of Nature's Red List, meaning they are at risk of extinction.</p>
+                    <p>Rob Knott, a conservationist who works on the island, told the BBC that puffins being on the list is "wrong for so many reasons," since populations were once doing very well.</p>
+                    <p>But it's not all bad news. Every year, the WTSWW does a count of the number of birds on the island. And in 2025, a record 43,626 puffins were seen.</p>
+                    <p>This year, the WTSWW is looking for volunteers to help with this job. The volunteers will work for about three months at a time between March and September.</p>
+                    <p>The main job is counting puffins, but the volunteers may also help count other birds, check how many chicks are born or monitor gray seals, depending on the season.</p>
+                    <p>They will also help with daily management of the island and greet the 25,000 visitors who come each year.</p>
+                    <p>Although they won't be paid, the volunteers may be given between about $275 and $550 to help with their stay on the island, and they will be able to live there for free. They will also have free travel to and from the island, as long as they're coming from or going to a place in the UK.</p>
+                </div>
+                <div class="audio-wrapper">
+                    <audio controls class="quest-audio">
+                        <source src="assets/audio.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+            </div>
+
+            <p>Listen to the audio and fill in the missing facts.</p>
+
+            <div class="gap-fill-task">
+                <p>The Wildlife Trust is looking for volunteers on <input type="text" id="gap1" placeholder="Island Name"> Island.</p>
+                <p>In 2025, a record <input type="text" id="gap2" placeholder="Number"> puffins were seen.</p>
+                <p>Volunteers work between <input type="text" id="gap3" placeholder="Month"> and September.</p>
+                <p>Travel to the island is <input type="text" id="gap4" placeholder="Adjective"> for UK residents.</p>
+            </div>
+
+            <button class="btn-check" onclick="checkListening()">Check Answers</button>
+            <p id="listening-feedback" class="feedback"></p>
+            <button id="btn-next-listening" class="btn-primary hidden" onclick="nextScreen('screen-vocab')">Next Step</button>
+        </section> 
+
+        <!-- ЭКРАН 3: ЛЕКСИКА -->
+        <section id="screen-vocab" class="screen hidden">
+            <h2>Step 2: Vocabulary Check</h2>
+            
+            <div class="reference-block">
+                <button class="btn-toggle" onclick="toggleArticle(this)">📖 Show/Hide Article</button>
+                <div class="article-content hidden">
+                    <p><strong>Island Looking for Volunteers to Count Puffins</strong></p>
+                    <p>Picture this: You're on a small, remote island in the UK. You share the island with a few other people, and over 43,000 puffins.</p>
+                    <p>Your job? Counting those puffins.</p>
+                    <p>The Wildlife Trust of South and West Wales (WTSWW) is looking for volunteers to work on Skomer Island, an island off the coast of Wales that's just under 3 square kilometers in size.</p>
+                    <p>The island is home to many different types of birds, while seals and dolphins are found in its waters.</p>
+                    <p>But around the world, puffin populations are at risk. Puffins are on the International Union for Conservation of Nature's Red List, meaning they are at risk of extinction.</p>
+                    <p>Rob Knott, a conservationist who works on the island, told the BBC that puffins being on the list is "wrong for so many reasons," since populations were once doing very well.</p>
+                    <p>But it's not all bad news. Every year, the WTSWW does a count of the number of birds on the island. And in 2025, a record 43,626 puffins were seen.</p>
+                    <p>This year, the WTSWW is looking for volunteers to help with this job. The volunteers will work for about three months at a time between March and September.</p>
+                    <p>The main job is counting puffins, but the volunteers may also help count other birds, check how many chicks are born or monitor gray seals, depending on the season.</p>
+                    <p>They will also help with daily management of the island and greet the 25,000 visitors who come each year.</p>
+                    <p>Although they won't be paid, the volunteers may be given between about $275 and $550 to help with their stay on the island, and they will be able to live there for free. They will also have free travel to and from the island, as long as they're coming from or going to a place in the UK.</p>
+                </div>
+                <div class="audio-wrapper">
+                    <audio controls class="quest-audio">
+                        <source src="assets/audio.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+            </div>
+
+            <p id="vocab-instruction">Match the words with their definitions. Click a word, then click its definition.</p>
+            
+            <div id="reward-image-box" style="display: none; margin: 20px auto; text-align: center;">
+                <img src="assets/4.jpg" alt="Reward" style="max-width: 100%; max-height: 250px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+                <p style="color: var(--success-color); font-weight: bold;">Excellent! You've unlocked the next step.</p>
+            </div>
+
+            <div id="vocab-task-box" class="vocab-container">
+                <div class="vocab-words" id="vocab-words"></div>
+                <div class="vocab-defs" id="vocab-defs"></div>
+            </div>
+            
+            <p id="vocab-feedback" class="feedback"></p>
+            <button id="btn-next-vocab" class="btn-primary hidden" onclick="nextScreen('screen-reading')">Next Step</button>
+        </section>
+
+        <!-- ЭКРАН 4: ЧТЕНИЕ/ЛОГИКА -->
+        <section id="screen-reading" class="screen hidden">
+            <h2>Step 3: Fact Check</h2>
+            
+            <div class="reference-block">
+                <button class="btn-toggle" onclick="toggleArticle(this)">📖 Show/Hide Article</button>
+                <div class="article-content hidden">
+                    <p><strong>Island Looking for Volunteers to Count Puffins</strong></p>
+                    <p>Picture this: You're on a small, remote island in the UK. You share the island with a few other people, and over 43,000 puffins.</p>
+                    <p>Your job? Counting those puffins.</p>
+                    <p>The Wildlife Trust of South and West Wales (WTSWW) is looking for volunteers to work on Skomer Island, an island off the coast of Wales that's just under 3 square kilometers in size.</p>
+                    <p>The island is home to many different types of birds, while seals and dolphins are found in its waters.</p>
+                    <p>But around the world, puffin populations are at risk. Puffins are on the International Union for Conservation of Nature's Red List, meaning they are at risk of extinction.</p>
+                    <p>Rob Knott, a conservationist who works on the island, told the BBC that puffins being on the list is "wrong for so many reasons," since populations were once doing very well.</p>
+                    <p>But it's not all bad news. Every year, the WTSWW does a count of the number of birds on the island. And in 2025, a record 43,626 puffins were seen.</p>
+                    <p>This year, the WTSWW is looking for volunteers to help with this job. The volunteers will work for about three months at a time between March and September.</p>
+                    <p>The main job is counting puffins, but the volunteers may also help count other birds, check how many chicks are born or monitor gray seals, depending on the season.</p>
+                    <p>They will also help with daily management of the island and greet the 25,000 visitors who come each year.</p>
+                    <p>Although they won't be paid, the volunteers may be given between about $275 and $550 to help with their stay on the island, and they will be able to live there for free. They will also have free travel to and from the island, as long as they're coming from or going to a place in the UK.</p>
+                </div>
+                <div class="audio-wrapper">
+                    <audio controls class="quest-audio">
+                        <source src="assets/audio.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+            </div>
+
+            <p>Read the statements below. Are they True or False based on the article?</p>
+            
+            <div class="tf-container">
+                <div class="tf-item" id="tf-item-1">
+                    <p>1. Volunteers get some money anyway.</p>
+                    <div class="tf-buttons">
+                        <button class="btn-tf" onclick="checkTF(1, true, this)">True</button>
+                        <button class="btn-tf" onclick="checkTF(1, false, this)">False</button>
+                    </div>
+                    <span class="tf-feedback"></span>
+                </div>
+
+                <div class="tf-item" id="tf-item-2">
+                    <p>2. You can live on the island for free.</p>
+                    <div class="tf-buttons">
+                        <button class="btn-tf" onclick="checkTF(2, true, this)">True</button>
+                        <button class="btn-tf" onclick="checkTF(2, false, this)">False</button>
+                    </div>
+                    <span class="tf-feedback"></span>
+                </div>
+
+                <div class="tf-item" id="tf-item-3">
+                    <p>3. Puffins are not on the Red List of endangered species.</p>
+                    <div class="tf-buttons">
+                        <button class="btn-tf" onclick="checkTF(3, true, this)">True</button>
+                        <button class="btn-tf" onclick="checkTF(3, false, this)">False</button>
+                    </div>
+                    <span class="tf-feedback"></span>
+                </div>
+            </div>
+
+            <p id="reading-feedback" class="feedback"></p>
+            <button id="btn-next-reading" class="btn-primary hidden" onclick="nextScreen('screen-speaking')">Final Step</button>
+        </section>
+
+        <!-- ЭКРАН 5: ГОВОРЕНИЕ -->
+        <section id="screen-speaking" class="screen hidden">
+            <h2>Step 4: The Interview</h2>
+            
+            <div class="reference-block">
+                <button class="btn-toggle" onclick="toggleArticle(this)">📖 Show/Hide Article</button>
+                <div class="article-content hidden">
+                    <p><strong>Island Looking for Volunteers to Count Puffins</strong></p>
+                    <p>Picture this: You're on a small, remote island in the UK. You share the island with a few other people, and over 43,000 puffins.</p>
+                    <p>Your job? Counting those puffins.</p>
+                    <p>The Wildlife Trust of South and West Wales (WTSWW) is looking for volunteers to work on Skomer Island, an island off the coast of Wales that's just under 3 square kilometers in size.</p>
+                    <p>The island is home to many different types of birds, while seals and dolphins are found in its waters.</p>
+                    <p>But around the world, puffin populations are at risk. Puffins are on the International Union for Conservation of Nature's Red List, meaning they are at risk of extinction.</p>
+                    <p>Rob Knott, a conservationist who works on the island, told the BBC that puffins being on the list is "wrong for so many reasons," since populations were once doing very well.</p>
+                    <p>But it's not all bad news. Every year, the WTSWW does a count of the number of birds on the island. And in 2025, a record 43,626 puffins were seen.</p>
+                    <p>This year, the WTSWW is looking for volunteers to help with this job. The volunteers will work for about three months at a time between March and September.</p>
+                    <p>The main job is counting puffins, but the volunteers may also help count other birds, check how many chicks are born or monitor gray seals, depending on the season.</p>
+                    <p>They will also help with daily management of the island and greet the 25,000 visitors who come each year.</p>
+                    <p>Although they won't be paid, the volunteers may be given between about $275 and $550 to help with their stay on the island, and they will be able to live there for free. They will also have free travel to and from the island, as long as they're coming from or going to a place in the UK.</p>
+                </div>
+                <div class="audio-wrapper">
+                    <audio controls class="quest-audio">
+                        <source src="assets/audio.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+            </div>
+
+            <p>Prepare your questions for the head conservationist. Click the words in the correct order to build each question.</p>
+            
+            <div id="question-builder-area">
+                <p id="current-target-word" class="target-word">Target word: <span id="target-span">remote</span></p>
+                
+                <div id="constructed-sentence" class="sentence-slot">
+                    <em>Click words below to build your question...</em>
+                </div>
+                
+                <div id="scrambled-words" class="scrambled-container"></div>
+                
+                <button class="btn-small" onclick="resetCurrentSentence()">Reset</button>
+                <button class="btn-check" onclick="checkCurrentSentence()">Check Question</button>
+            </div>
+
+            <p id="speaking-feedback" class="feedback"></p>
+            
+            <div id="final-success" class="hidden" style="margin-top: 30px; text-align: center;">
+                <h3>🎉 Mission Accomplished!</h3>
+                <p>You’ve built all 5 questions! Now record yourself answering them or practice with a partner.</p>
+                <div style="background: #f0f8ff; padding: 15px; border-radius: 10px; margin: 20px 0; text-align: left;">
+                    <strong>Your Questions:</strong>
+                    <ul id="final-questions-list" style="padding-left: 20px;"></ul>
+                </div>
+                <button class="btn-primary" onclick="location.reload()">Restart Quest</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
